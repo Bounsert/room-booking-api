@@ -1,0 +1,24 @@
+databases:
+  - name: room-booking-db
+    databaseName: room_booking
+    user: booking
+    plan: free
+
+services:
+  - type: web
+    name: room-booking-api
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/v1/health
+    autoDeployTrigger: checksPass
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: room-booking-db
+          property: connectionString
+      - key: JWT_SECRET
+        generateValue: true
+      - key: FORWARDED_ALLOW_IPS
+        value: "*"
+      - key: LOG_LEVEL
+        value: INFO
